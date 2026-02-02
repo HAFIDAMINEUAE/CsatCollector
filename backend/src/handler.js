@@ -21,6 +21,8 @@ exports.submitFeedback = async (event) => {
     const payload = JSON.parse(event.body);
     const requiredFields = [
       "projectId",
+      "customerName",
+      "email",
       "rating",
       "deliveryQuality",
       "submittedAt",
@@ -36,6 +38,8 @@ exports.submitFeedback = async (event) => {
     const item = {
       feedbackId: randomUUID(),
       projectId: payload.projectId,
+      customerName: payload.customerName,
+      email: payload.email,
       customerName: payload.customerName || "Anonymous",
       email: payload.email || null,
       rating: payload.rating,

@@ -28,6 +28,8 @@ form.addEventListener("submit", async (event) => {
 
   const payload = {
     projectId: formData.get("projectId"),
+    customerName: formData.get("customerName"),
+    email: formData.get("email"),
     customerName: formData.get("customerName") || "Anonymous",
     email: formData.get("email") || null,
     rating: Number(rating),

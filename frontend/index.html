@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delivery CSAT Survey</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="pill">Delivery Projects</p>
+          <h1>Customer Satisfaction Survey</h1>
+          <p class="subtitle">
+            Help us improve delivery outcomes. Your feedback goes directly to our
+            project team and is stored securely in AWS.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h2>Survey Highlights</h2>
+          <ul>
+            <li>Fast 2-minute completion time</li>
+            <li>Anonymous option for honest feedback</li>
+            <li>Instant confirmation after submission</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="form-card">
+          <h2>Share your delivery experience</h2>
+          <form id="survey-form">
+            <div class="field-row">
+              <label for="projectId">Delivery project</label>
+              <input
+                id="projectId"
+                name="projectId"
+                type="text"
+                placeholder="e.g. West Coast Expansion"
+                required
+              />
+            </div>
+
+            <div class="field-row">
+              <label for="customerName">Name</label>
+              <input id="customerName" name="customerName" type="text" required />
+            </div>
+
+            <div class="field-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+
+            <div class="field-row">
+              <span>Overall satisfaction</span>
+              <div class="rating" role="radiogroup" aria-label="Satisfaction rating">
+                <label>
+                  <input type="radio" name="rating" value="1" required />
+                  <span>1</span>
+                </label>
+                <label>
+                  <input type="radio" name="rating" value="2" />
+                  <span>2</span>
+                </label>
+                <label>
+                  <input type="radio" name="rating" value="3" />
+                  <span>3</span>
+                </label>
+                <label>
+                  <input type="radio" name="rating" value="4" />
+                  <span>4</span>
+                </label>
+                <label>
+                  <input type="radio" name="rating" value="5" />
+                  <span>5</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label for="deliveryQuality">Delivery quality</label>
+              <select id="deliveryQuality" name="deliveryQuality" required>
+                <option value="">Select an option</option>
+                <option value="excellent">Excellent</option>
+                <option value="good">Good</option>
+                <option value="average">Average</option>
+                <option value="needs-improvement">Needs improvement</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="comment">Additional comments</label>
+              <textarea
+                id="comment"
+                name="comment"
+                rows="4"
+                placeholder="Share specifics about your experience"
+              ></textarea>
+            </div>
+
+            <div class="field-row checkbox">
+              <label>
+                <input type="checkbox" id="followUp" name="followUp" />
+                I would like a follow-up from the delivery team
+              </label>
+            </div>
+
+            <button class="primary" type="submit">Submit feedback</button>
+            <p class="note">
+              Submission is stored in a DynamoDB table backed by AWS (free tier
+              eligible).
+            </p>
+          </form>
+        </section>
+
+        <aside class="info">
+          <div class="info-card">
+            <h3>What happens next?</h3>
+            <ol>
+              <li>We log your feedback to AWS DynamoDB.</li>
+              <li>Project leads review trends weekly.</li>
+              <li>Action plans are shared with delivery teams.</li>
+            </ol>
+          </div>
+          <div class="info-card highlight">
+            <h3>Need immediate help?</h3>
+            <p>
+              Reach out to our support desk and mention your delivery project ID
+              for expedited assistance.
+            </p>
+            <a href="mailto:deliveries@company.com">deliveries@company.com</a>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>CSAT Collector &middot; AWS-hosted feedback collection</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

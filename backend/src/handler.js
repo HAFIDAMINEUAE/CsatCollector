@@ -40,6 +40,8 @@ exports.submitFeedback = async (event) => {
       projectId: payload.projectId,
       customerName: payload.customerName,
       email: payload.email,
+      customerName: payload.customerName || "Anonymous",
+      email: payload.email || null,
       rating: payload.rating,
       deliveryQuality: payload.deliveryQuality,
       comment: payload.comment || "",

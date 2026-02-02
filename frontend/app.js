@@ -30,6 +30,8 @@ form.addEventListener("submit", async (event) => {
     projectId: formData.get("projectId"),
     customerName: formData.get("customerName"),
     email: formData.get("email"),
+    customerName: formData.get("customerName") || "Anonymous",
+    email: formData.get("email") || null,
     rating: Number(rating),
     deliveryQuality: formData.get("deliveryQuality"),
     comment: formData.get("comment") || "",

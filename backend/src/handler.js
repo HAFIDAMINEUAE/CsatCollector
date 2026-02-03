@@ -1,5 +1,6 @@
 const AWS = require("aws-sdk");
 const { randomUUID } = require("crypto");
+const { buildFeedbackItem, validatePayload } = require("./feedback");
 
 const dynamo = new AWS.DynamoDB.DocumentClient();
 
@@ -19,36 +20,14 @@ exports.submitFeedback = async (event) => {
     }
 
     const payload = JSON.parse(event.body);
-    const requiredFields = [
-      "projectId",
-      "customerName",
-      "email",
-      "rating",
-      "deliveryQuality",
-      "submittedAt",
-    ];
-
-    const missingFields = requiredFields.filter((field) => !payload[field]);
-    if (missingFields.length) {
+    const missingFields = validatePayload(payload);
+    if (missingFields.length > 0) {
       return buildResponse(400, {
         message: `Missing required fields: ${missingFields.join(", ")}`,
       });
     }
 
-    const item = {
-      feedbackId: randomUUID(),
-      projectId: payload.projectId,
-      customerName: payload.customerName,
-      email: payload.email,
-      customerName: payload.customerName || "Anonymous",
-      email: payload.email || null,
-      rating: payload.rating,
-      deliveryQuality: payload.deliveryQuality,
-      comment: payload.comment || "",
-      followUp: Boolean(payload.followUp),
-      submittedAt: payload.submittedAt,
-      createdAt: new Date().toISOString(),
-    };
+    const item = buildFeedbackItem(payload, randomUUID());
 
     await dynamo
       .put({

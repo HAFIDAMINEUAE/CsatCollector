@@ -9,18 +9,36 @@ serverless API and DynamoDB storage (free-tier eligible).
 - **API:** Amazon API Gateway + AWS Lambda.
 - **Database:** Amazon DynamoDB (on-demand billing, free tier eligible).
 
-## Frontend setup
+## Local laptop deployment
 
-1. Open `frontend/config.js` and replace the API URL with your deployed API
-   Gateway endpoint.
-2. Serve the frontend locally:
+Run both the backend and frontend on a laptop without AWS.
+
+### Backend (local API)
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+The local API listens on `http://localhost:4000` and stores submissions in
+`backend/data/feedback.json`.
+
+### Frontend (local UI)
 
 ```bash
 cd frontend
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Then open `http://localhost:8080`. The frontend is preconfigured to call
+`http://localhost:4000`; update `frontend/config.js` if you use a different port.
+
+## Frontend setup (AWS)
+
+1. Open `frontend/config.js` and replace the API URL with your deployed API
+   Gateway endpoint.
+2. Serve the frontend locally (same command as above).
 
 ## Backend deployment (AWS SAM)
 

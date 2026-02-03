@@ -28,8 +28,6 @@ form.addEventListener("submit", async (event) => {
 
   const payload = {
     projectId: formData.get("projectId"),
-    customerName: formData.get("customerName"),
-    email: formData.get("email"),
     customerName: formData.get("customerName") || "Anonymous",
     email: formData.get("email") || null,
     rating: Number(rating),
@@ -41,11 +39,8 @@ form.addEventListener("submit", async (event) => {
 
   const { apiBaseUrl } = getConfig();
 
-  if (!apiBaseUrl || apiBaseUrl.includes("YOUR_API_ID")) {
-    showToast(
-      "Set your API Gateway URL in frontend/config.js before submitting.",
-      true
-    );
+  if (!apiBaseUrl) {
+    showToast("Set your API URL in frontend/config.js before submitting.", true);
     return;
   }
 

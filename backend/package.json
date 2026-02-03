@@ -1,0 +1,14 @@
+{
+  "name": "csat-collector-backend",
+  "version": "1.0.0",
+  "description": "Local backend for CSAT Collector",
+  "main": "src/localServer.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/localServer.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
